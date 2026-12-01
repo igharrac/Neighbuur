@@ -84,9 +84,34 @@ export async function POST(request: Request) {
     }
   }
 
-  // Status: Hermes kan nooit voorbij 'prepared' — een ontbrekende of
-  // ongeldige waarde valt terug op 'discovery', nooit stilzwijgend verder.
-  const status: HermesWritableStatus = isHermesWritableStatus(body.status) ? body.status : "discovery";
+  // Bij een update eerst de bestaande rij ophalen — nodig voor de
+  // do_not_contact-check én om bij een ongeldige status-poging de
+  // HUIDIGE status te behouden (nooit terugzetten naar 'discovery',
+  // dat zou voortgang laten verdwijnen in plaats van 'm te negeren).
+  let currentStatus: HermesWritableStatus | null = null;
+  if (candidateId) {
+    const { data: current } = await admin
+      .from("acquisition_candidates")
+      .select("status, do_not_contact")
+      .eq("id", candidateId)
+      .maybeSingle();
+
+    if (!current) {
+      return NextResponse.json({ error: "Kandidaat niet gevonden" }, { status: 404 });
+    }
+    if (current.do_not_contact) {
+      return NextResponse.json({ error: "Deze kandidaat is gemarkeerd als do_not_contact — geschreven acties zijn geweigerd" }, { status: 403 });
+    }
+    currentStatus = isHermesWritableStatus(current.status) ? current.status : null;
+  }
+
+  // Status: Hermes kan nooit voorbij 'prepared'. Een ongeldige/ontbrekende
+  // waarde valt terug op de bestaande status bij een update (nooit
+  // stilzwijgend verder, maar ook nooit terug), of op 'discovery' bij
+  // een nieuwe kandidaat (die heeft nog geen bestaande status).
+  const status: HermesWritableStatus = isHermesWritableStatus(body.status)
+    ? body.status
+    : currentStatus ?? "discovery";
 
   const patch = {
     company_name: companyName,
@@ -108,19 +133,6 @@ export async function POST(request: Request) {
   };
 
   if (candidateId) {
-    const { data: current } = await admin
-      .from("acquisition_candidates")
-      .select("do_not_contact")
-      .eq("id", candidateId)
-      .maybeSingle();
-
-    if (!current) {
-      return NextResponse.json({ error: "Kandidaat niet gevonden" }, { status: 404 });
-    }
-    if (current.do_not_contact) {
-      return NextResponse.json({ error: "Deze kandidaat is gemarkeerd als do_not_contact — geschreven acties zijn geweigerd" }, { status: 403 });
-    }
-
     const { data, error } = await admin
       .from("acquisition_candidates")
       .update(patch)
