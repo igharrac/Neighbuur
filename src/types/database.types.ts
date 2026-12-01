@@ -484,6 +484,105 @@ export interface Database {
         };
         Relationships: [];
       };
+      acquisition_candidates: {
+        Row: {
+          id: string;
+          company_name: string;
+          company_slug: string;
+          contact_first_name: string | null;
+          contact_last_name: string | null;
+          email: string | null;
+          phone: string | null;
+          website: string | null;
+          kvk_number: string | null;
+          city: string;
+          category_id: string | null;
+          source: string | null;
+          status: string;
+          do_not_contact: boolean;
+          consent_notes: string | null;
+          research_notes: string | null;
+          suggested_message: string | null;
+          assigned_channel: string | null;
+          rejection_reason: string | null;
+          converted_professional_id: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_name: string;
+          company_slug: string;
+          contact_first_name?: string | null;
+          contact_last_name?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          website?: string | null;
+          kvk_number?: string | null;
+          city: string;
+          category_id?: string | null;
+          source?: string | null;
+          status?: string;
+          do_not_contact?: boolean;
+          consent_notes?: string | null;
+          research_notes?: string | null;
+          suggested_message?: string | null;
+          assigned_channel?: string | null;
+          rejection_reason?: string | null;
+          converted_professional_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_name?: string;
+          company_slug?: string;
+          contact_first_name?: string | null;
+          contact_last_name?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          website?: string | null;
+          kvk_number?: string | null;
+          city?: string;
+          category_id?: string | null;
+          source?: string | null;
+          status?: string;
+          do_not_contact?: boolean;
+          consent_notes?: string | null;
+          research_notes?: string | null;
+          suggested_message?: string | null;
+          assigned_channel?: string | null;
+          rejection_reason?: string | null;
+          converted_professional_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      acquisition_events: {
+        Row: {
+          id: string;
+          candidate_id: string;
+          actor: string;
+          action: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          candidate_id: string;
+          actor: string;
+          action: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          candidate_id?: string;
+          actor?: string;
+          action?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       resident_interest_signups: {
         Row: {
           id: string;

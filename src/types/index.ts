@@ -22,6 +22,41 @@ export interface BlogPost {
   social_caption: string | null;
 }
 
+export type AcquisitionStatus =
+  | "discovery"
+  | "qualifying"
+  | "prepared"
+  | "approved"
+  | "contacted"
+  | "follow_up"
+  | "onboarded"
+  | "rejected";
+
+export interface AcquisitionCandidate {
+  id: string;
+  company_name: string;
+  company_slug: string;
+  contact_first_name: string | null;
+  contact_last_name: string | null;
+  email: string | null;
+  phone: string | null;
+  website: string | null;
+  kvk_number: string | null;
+  city: string;
+  category_id: string | null;
+  source: string | null;
+  status: AcquisitionStatus;
+  do_not_contact: boolean;
+  consent_notes: string | null;
+  research_notes: string | null;
+  suggested_message: string | null;
+  assigned_channel: "whatsapp" | "email" | "phone" | null;
+  rejection_reason: string | null;
+  converted_professional_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export type ContentBlockType =
   | "hero_banner"
   | "text"
